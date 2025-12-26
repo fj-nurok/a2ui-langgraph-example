@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Constrain CopilotChat to centered container */
+[class*="CopilotChat"] {
+  max-width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Ensure chat container uses full height with flex */
+[class*="CopilotChat"] > div {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  flex: 1 !important;
+  overflow: hidden !important;
+}
+
+/* Messages area should grow and scroll */
+[class*="CopilotChat"] [class*="messages"],
+[class*="CopilotChat"] [class*="Messages"],
+[class*="CopilotChat"] [class*="message"],
+[class*="CopilotChat"] [class*="Message"] {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+
+/* Input area should stay at bottom - target various possible class names */
+[class*="CopilotChat"] [class*="input"],
+[class*="CopilotChat"] [class*="Input"],
+[class*="CopilotChat"] form:last-child,
+[class*="CopilotChat"] [class*="form"]:last-child,
+[class*="CopilotChat"] [class*="chat-input"],
+[class*="CopilotChat"] [class*="ChatInput"] {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 10 !important;
+  background: var(--background) !important;
+  padding-top: 0.5rem !important;
+  margin-top: auto !important;
+}
+
+/* A2UI loading spinner animation */
+@keyframes a2ui-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

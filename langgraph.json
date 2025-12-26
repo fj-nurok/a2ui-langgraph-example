@@ -1,0 +1,10 @@
+{
+  "python_version": "3.11",
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "a2ui": "./graphs/a2ui.py:graph"
+  },
+  "env": ".env"
+}

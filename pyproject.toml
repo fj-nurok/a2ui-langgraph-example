@@ -1,0 +1,23 @@
+[project]
+name = "a2ui-langgraph-example"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "a2ui-pydantic>=0.1.1",
+    "dotenv>=0.9.9",
+    "langchain>=1.2.0",
+    "langchain-core>=1.2.5",
+    "langchain-google-genai>=4.1.2",
+    "langchain-openai>=1.1.6",
+    "langchain-tavily>=0.2.15",
+    "langgraph>=1.0.5",
+    "pydantic>=2.12.5",
+]
+
+[dependency-groups]
+dev = [
+    "autopep8>=2.3.2",
+    "langgraph-cli[inmem]>=0.4.11",
+]
